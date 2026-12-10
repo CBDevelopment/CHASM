@@ -123,6 +123,45 @@ def test_max_hours_times_out_and_records_it(tmp_path: Path) -> None:
     assert st.detail is not None and st.detail.startswith("timed out after")
 
 
+def _run_short_grace(spec: JobSpec, tmp_path: Path) -> subprocess.CompletedProcess[str]:
+    """Run the bootstrap with `timeout -k 30` shortened to `-k 1`, so a KILL takes ~2s, not ~31s."""
+    text = render_bootstrap(spec, JOB_ID)
+    assert "timeout -k 30 " in text
+    script = tmp_path / "bootstrap.sh"
+    script.write_text(
+        text.replace("timeout -k 30 ", "timeout -k 1 "), encoding="utf-8", newline="\n"
+    )
+    env = dict(os.environ)
+    env["PATH"] = os.pathsep.join([str(Path(sys.executable).parent), env.get("PATH", "")])
+    return subprocess.run(
+        [str(BASH), script.name], capture_output=True, text=True, timeout=30, env=env, cwd=tmp_path
+    )
+
+
+def test_max_hours_job_that_ignores_term_is_killed_and_still_reported_as_timeout(
+    tmp_path: Path,
+) -> None:
+    # TERM is ignored, so `timeout` has to KILL after the grace period: the shell sees 137, not 124.
+    ignore_term = 'trap "" TERM; while true; do sleep 0.2; done'
+    spec = _spec(tmp_path, "bash", "-c", ignore_term, max_hours=0.0003)  # ~1 second
+    result = _run_short_grace(spec, tmp_path)
+    assert result.returncode == 137
+    st = _status(tmp_path)
+    assert st.state is JobState.FAILED
+    assert st.exit_code == 137
+    assert st.detail is not None and st.detail.startswith("timed out after")
+
+
+def test_exit_137_before_the_deadline_is_not_reported_as_a_timeout(tmp_path: Path) -> None:
+    # e.g. the job was OOM-killed long before max_hours: 137 alone must not read as "timed out".
+    spec = _spec(tmp_path, "bash", "-c", "exit 137", max_hours=1)
+    result = _run(spec, tmp_path)
+    assert result.returncode == 137
+    st = _status(tmp_path)
+    assert st.state is JobState.FAILED
+    assert st.detail == "exited with code 137"
+
+
 def test_max_hours_does_not_interfere_when_fast(tmp_path: Path) -> None:
     result = _run(_spec(tmp_path, "echo", "ok", max_hours=1), tmp_path)
     assert result.returncode == 0

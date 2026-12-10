@@ -173,7 +173,10 @@ the derived 1112, of which 30 are in the shipped 971.
 odd (+4.5, +80.4 and -56.6 minutes from AIA), and ordinary 971 days have HMI offsets as large, so
 no HMI rule separates them. 2019-02-17 and 2022-01-25 are also on the authors' list of days with NaN
 values in the maps (`remove_days.py`), and 2022-01-25 is the day whose magnetogram was resampled by
-hand (`copy_fits_to_data_dir.py`), so these are most likely days whose HMI file was re-downloaded.
+hand (`copy_fits_to_data_dir.py`), so these are most likely days whose HMI file was re-downloaded. NaN scan (December 2026, all eight
+maps of the 3 days against 12 random shipped-971 days): the HMI map of 2019-02-17 and 2022-01-25
+holds 62,630 and 61,269 NaN pixels (about 23 % of 512x512), and no other map of any scanned day has
+a NaN. 2024-11-27 has no NaN (it has raw 4096 px maps), so it stays unexplained.
 The derived list therefore has 974 days; the shipped file is the 971 of the paper, and the
 three days are listed by `chasm prep dates` as "only derived". The per-year counts in the email's
 table for 2019, 2022 and 2024 (266, 159, 329) match the shipped list, not the derived one.

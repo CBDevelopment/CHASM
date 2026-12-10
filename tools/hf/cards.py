@@ -104,10 +104,10 @@ CC BY-NC-SA 4.0 (the paper's license). Code: GPL-3.0.
 
 
 BATCH_STATS_NOTE = """
-**This model needs batch statistics.** Its stored BatchNorm statistics give a mean IoU of about
-0.19 on the test days; normalizing each day with its own statistics (`--batch-stats`, i.e.
-BatchNorm in training mode, one day per batch) gives about 0.5, which is what the authors'
-saved predictions show. In Python: `ModelPredictor(model, batch_stats=True)`.
+**This model needs batch statistics.** Evaluate it with `--batch-stats` (BatchNorm in training
+mode, one day per batch), which reproduces the authors' saved predictions; the stored BatchNorm
+statistics do not. In Python: `ModelPredictor(model, batch_stats=True)`.
+Paper (Table 4, threshold 0.5, full disk): accuracy 0.9718, TSS 0.7633, IoU 0.5227.
 """
 
 
@@ -138,7 +138,7 @@ Paper threshold for this model: {PAPER_THRESHOLDS[variant]}.
 ## Use
 
 ```bash
-pip install 'chasm-2026[hf,train]'
+pip install 'chasm-2026[hf,train] @ git+https://github.com/CBDevelopment/CHASM'
 chasm train eval --model chopbeck/chasm-swpc-{variant} --dataset {variant}{flag}
 ```
 
