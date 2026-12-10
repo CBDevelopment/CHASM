@@ -42,7 +42,7 @@ size_categories:
 
 Eight-channel SDO maps ({CHANNELS}), a coronal-hole mask for each day, the NOAA SWPC
 hand-drawn maps they come from, SAM masks, annotation files, and the predictions of the three
-published models. Paper: <https://arxiv.org/abs/2511.14044>. Code: <https://github.com/CBDevelopment/CHASM-2026>.
+published models. Paper: <https://arxiv.org/abs/2511.14044>. Code: <https://github.com/CBDevelopment/CHASM>.
 
 ## Use
 

@@ -34,10 +34,10 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/CBDevelopment/CHASM-2026"
+Repository = "https://github.com/CBDevelopment/CHASM"
 Paper = "https://arxiv.org/abs/2511.14044"
 Dataset = "https://zenodo.org/records/21636135"
-Documentation = "https://github.com/CBDevelopment/CHASM-2026#readme"
+Documentation = "https://github.com/CBDevelopment/CHASM#readme"
 
 [project.scripts]
 chasm = "chasm.cli:app"

@@ -75,6 +75,9 @@ For a GPU on Runpod, add `--remote --max-hours 4`. Run `uv run chasm runpod setu
 uv run chasm gui
 ```
 
+From a git clone, build the web app once first: `cd web && npm install && npm run build`.
+A wheel already contains it.
+
 **4. Build the training inputs.**
 
 ```sh
