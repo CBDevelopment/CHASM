@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "asd-ste100": {
+      "commit": "c5026c9e262e62bf8c500a46a195a92b2469765f",
+      "computedHash": "84046cb1a165e647d618901fd55a9de8b24bef34edb51b3e725bc7686bdc7c41",
+      "skillPath": "SKILL.md",
+      "source": "danyuchn/asd-ste100-skill",
+      "sourceType": "github"
+    },
+    "cli-audit": {
+      "commit": "f0fe474d76ed3f04113664095ff1b9e9844e8020",
+      "computedHash": "6adb2d874a8875b3fb17905a89cb9942e66cd0e1ee4de2d4751ab7c1bd6004e8",
+      "skillPath": "skills/cli-audit/SKILL.md",
+      "source": "crafter-station/skills",
+      "sourceType": "github"
+    },
+    "cli-build": {
+      "commit": "f0fe474d76ed3f04113664095ff1b9e9844e8020",
+      "computedHash": "2c8c995ee22e4d98a9221440e5bd563ab108fcd5c1beb83671200919372c57dd",
+      "skillPath": "skills/cli-build/SKILL.md",
+      "source": "crafter-station/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

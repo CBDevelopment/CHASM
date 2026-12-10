@@ -1,0 +1,109 @@
+/* "Classic" UI: flat Tk look matching the original CHASM tool (CHASM paper, Fig. 3).
+   Everything here is scoped to html[data-ui="classic"]; [lang] raises specificity above the
+   dark-theme variable blocks in globals.css so system dark mode cannot leak in. */
+
+html[data-ui="classic"][lang] {
+  --bg: #f0f0f0; --panel: #f0f0f0; --text: #000000; --muted: #333333; --border: #808080;
+  --accent: #000000; --accent-text: #ffffff; --queue: #d3d3d3; --thumb: #0000ff;
+  --err: #a00000; --warn: #7a4a00; --ok: #006400;
+  color-scheme: light;
+}
+html[data-ui="classic"] body {
+  background: #f0f0f0; color: #000;
+  font: 13px Arial, "Segoe UI", Helvetica, sans-serif;
+}
+html[data-ui="classic"] *, html[data-ui="classic"] *::before, html[data-ui="classic"] *::after {
+  border-radius: 0 !important; box-shadow: none !important; transition: none !important; animation: none !important;
+}
+
+/* layout: canvas column ~52% wide, controls start at ~52% */
+html[data-ui="classic"] .app { max-width: none; margin: 0; padding: 0; }
+html[data-ui="classic"] .layout { grid-template-columns: 52% minmax(0, 1fr); gap: 0; align-items: start; }
+html[data-ui="classic"] .left { gap: 0; padding-right: 2.5%; align-items: center; }
+html[data-ui="classic"] .canvas-wrap { width: 100%; padding: 0; border: 0; background: transparent; }
+html[data-ui="classic"] .canvas-wrap .canvas-stage { margin: 0; cursor: default; }
+/* Nothing in the classic stage can be dragged natively or selected, so no ghost image or highlight follows the pointer. */
+html[data-ui="classic"] .app.classic { user-select: none; -webkit-user-select: none; }
+html[data-ui="classic"] .app.classic input, html[data-ui="classic"] .app.classic select { user-select: text; -webkit-user-select: text; }
+html[data-ui="classic"] .canvas-empty { min-height: 260px; background: #fff; }
+html[data-ui="classic"] .banner { margin: 0; border: 0; border-bottom: 1px solid #808080; background: #fff8dc; color: #000; }
+html[data-ui="classic"] .done { padding: 6px; }
+
+/* merge queue box and its two small buttons */
+html[data-ui="classic"] .merge { background: transparent; border: 0; padding: 0; margin-top: 18px; align-items: center; gap: 12px; }
+html[data-ui="classic"] .merge .list.queue {
+  width: 260px; height: 255px; max-height: none; box-sizing: border-box; padding: 4px 4px 4px 22px; gap: 4px;
+  background: linear-gradient(#fafafa, #fafafa) left top / 14px 70px no-repeat, #d3d3d3;
+  border-left: 1px solid #c8c8c8;
+  overflow-y: auto;
+}
+html[data-ui="classic"] .merge .list.queue li { background: transparent; padding: 0; }
+html[data-ui="classic"] .merge .list.queue .label { font-size: 11px; }
+html[data-ui="classic"] .merge-buttons { gap: 26px; justify-content: center; }
+html[data-ui="classic"] .merge-buttons button { font-size: 11px; padding: 3px 6px; }
+html[data-ui="classic"] .subtract-btn, html[data-ui="classic"] .subtract-hint { display: none; }
+
+/* right column */
+html[data-ui="classic"] .right { background: transparent; border: 0; padding: 120px 0 0 0; gap: 0; max-width: 560px; }
+html[data-ui="classic"] .c-title { font: bold 18px Arial, "Segoe UI", sans-serif; margin: 0 0 18px 0; }
+html[data-ui="classic"] .c-nav { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+html[data-ui="classic"] .c-nav-btn, html[data-ui="classic"] .c-save { width: 178px; height: 30px; font-size: 14px; padding: 0 6px; }
+html[data-ui="classic"] .c-check { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; white-space: nowrap; }
+html[data-ui="classic"] .c-form { display: flex; align-items: center; gap: 14px; }
+html[data-ui="classic"] .c-thumb { width: 70px; height: 50px; background: #d3d3d3; flex: none; margin-left: 4px; }
+html[data-ui="classic"] .c-thumb canvas { display: block; }
+html[data-ui="classic"] .c-fields {
+  display: grid; grid-template-columns: auto 38px auto auto auto auto; align-items: center; gap: 6px 8px; font-size: 14px;
+}
+html[data-ui="classic"] .c-fields > label { text-align: right; }
+html[data-ui="classic"] .c-id-label { grid-column: 1; } /* ID starts the second row, as in the figure */
+html[data-ui="classic"] .c-flag { grid-column: 2 / span 2; justify-self: start; font-size: 14px; margin-top: 2px; }
+html[data-ui="classic"] .c-save { display: block; margin: 20px auto 18px; }
+
+/* Tk-style widgets */
+html[data-ui="classic"] button {
+  background: #f0f0f0; color: #000; border: 2px outset #f0f0f0; padding: 2px 8px; cursor: default; font: inherit;
+}
+html[data-ui="classic"] button:hover:not(:disabled) { background: #f8f8f8; border-color: #f0f0f0; }
+html[data-ui="classic"] button:active:not(:disabled) { border-style: inset; }
+html[data-ui="classic"] button:disabled { color: #808080; opacity: 1; }
+html[data-ui="classic"] button.primary { background: #f0f0f0; color: #000; border-color: #f0f0f0; }
+html[data-ui="classic"] input[type="text"], html[data-ui="classic"] select {
+  background: #fff; color: #000; border: 1px solid; border-color: #808080 #fff #fff #808080; padding: 1px 3px; font: 12px Arial, "Segoe UI", sans-serif;
+}
+html[data-ui="classic"] .c-entry { width: 34px; height: 20px; }
+html[data-ui="classic"] .c-combo { width: 52px; height: 22px; }
+html[data-ui="classic"] input[type="checkbox"] { margin: 0 2px 0 0; }
+html[data-ui="classic"] button:focus-visible, html[data-ui="classic"] input:focus-visible, html[data-ui="classic"] select:focus-visible {
+  outline: 1px dotted #000; outline-offset: -4px;
+}
+
+/* saved coronal holes: light blue panel, white thumbs, pale-blue labels, small dark "-" buttons */
+html[data-ui="classic"] .c-saved { background: #add8e6; padding: 8px 0 6px; }
+html[data-ui="classic"] .c-saved .saved-title {
+  display: block; width: max-content; margin: 0 auto 10px; padding: 2px 4px; background: #f5f5f5;
+  font: 14px Arial, "Segoe UI", sans-serif;
+}
+html[data-ui="classic"] .list.saved { max-height: 240px; gap: 0; }
+html[data-ui="classic"] .list.saved li { border: 0; padding: 0; gap: 2px; background: transparent; cursor: default; }
+html[data-ui="classic"] .list.saved li.active { outline: 2px solid #00bcd4; }
+html[data-ui="classic"] .list.saved li canvas { width: 56px; height: 56px; background: #fff; flex: none; }
+html[data-ui="classic"] .list.saved li .label { flex: 0 1 auto; background: #e6f4fa; padding: 2px 3px; font-size: 14px; }
+html[data-ui="classic"] .list.saved li button {
+  margin-left: auto; background: #555; color: #fff; border: 2px outset #777; padding: 0 5px; font-size: 10px; height: 26px;
+}
+
+/* feedback: plain grey bar along the bottom edge */
+html[data-ui="classic"] .toast {
+  left: 0; right: 0; bottom: 0; transform: none; border: 0; border-top: 1px solid #808080; background: #f0f0f0; color: #000; padding: 4px 10px;
+}
+html[data-ui="classic"] .toast.error { color: #a00000; font-weight: bold; }
+html[data-ui="classic"] .dialog { background: #f0f0f0; border: 2px outset #f0f0f0; }
+
+/* the way back to the modern UI: a raised Tk button in the top-right corner (fixed: it never shifts the layout;
+   the controls column starts ~110px lower, and the toast bar sits at the bottom) */
+html[data-ui="classic"] .ui-toggle {
+  position: fixed; top: 8px; right: 10px; height: 26px; padding: 0 12px; background: #f0f0f0; color: #000;
+  border: 2px outset #f0f0f0; border-radius: 0; font: 12px Arial, "Segoe UI", sans-serif; cursor: pointer; z-index: 40;
+}
+html[data-ui="classic"] .ui-toggle:active { border-style: inset; }

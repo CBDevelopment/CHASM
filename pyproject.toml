@@ -1,12 +1,169 @@
 [project]
-name = "chasm"
+name = "chasm-2026"
 version = "0.1.0"
-description = "CHASM"
+description = "CHASM: coronal hole annotation, dataset preparation and detector training (CLI)"
 readme = "README.md"
+license = "GPL-3.0-only"
+license-files = ["COPYING"]
+authors = [
+    { name = "Cutter J. Beck" },
+    { name = "Evan G. Smith" },
+    { name = "Khagendra Katuwal" },
+    { name = "Rudra Kafle" },
+    { name = "Jacob Whitehill" },
+]
+keywords = ["solar physics", "coronal holes", "machine learning", "data annotation", "sunpy"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Astronomy",
+]
 requires-python = ">=3.13"
 dependencies = [
-    "ipykernel>=6.30.1",
-    "matplotlib>=3.10.5",
-    "python-dotenv>=1.1.1",
-    "sunpy[map]>=7.0.1",
+    "httpx>=0.29.0",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+    "questionary>=2.1.1",
+    "requests>=2.34.2",
+    "rich>=15.0.0",
+    "seaborn>=0.13.2",
+    "typer>=0.29.3",
 ]
+
+[project.urls]
+Repository = "https://github.com/CBDevelopment/CHASM-2026"
+Paper = "https://arxiv.org/abs/2511.14044"
+Dataset = "https://zenodo.org/records/21636135"
+Documentation = "https://github.com/CBDevelopment/CHASM-2026#readme"
+
+[project.scripts]
+chasm = "chasm.cli:app"
+
+[project.optional-dependencies]
+ml = [
+    "opencv-python-headless>=5.1.0.95",
+    "segment-anything>=1.0",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+]
+# What `python -m chasm.sam.remote` needs on a pod that already has torch + torchvision:
+# the SAM path only (no matplotlib/pandas/seaborn/requests/questionary/typer/rich/httpx).
+remote-sam = [
+    "numpy>=2.5.5",
+    "opencv-python-headless>=5.1.0.95",
+    "pillow>=13.0.0",
+    "segment-anything>=1.0",
+]
+# What `python -m chasm.train.remote` needs on a pod that already has torch (training only: no
+# typer/rich/httpx/pandas/matplotlib). The FITS reader is astropy.
+remote-train = [
+    "astropy>=7.0",
+    "numpy>=2.5.5",
+]
+gpu = [
+    "boto3>=1.44.21",
+]
+# Reading the SDO FITS files and training CHASM-SWPC (torch comes from the `ml` extra).
+train = [
+    "astropy>=7.0",
+]
+# Converting RAW Level-1 SDO FITS (4096 px) to the preprocessed 512 px maps: `chasm prep sdo --raw`.
+sdo = [
+    "aiapy>=0.9",
+    "astropy>=7.0",
+    "sunpy[map]>=6.0",
+]
+# Downloading SDO maps from JSOC and converting them to 512 px: `chasm sdo download`.
+jsoc = [
+    "astropy>=7.0",
+    "drms>=0.9",
+    "sunpy[map]>=6.0",
+]
+# Turning the SWPC drawings that NGDC publishes as PDF into JPG: `chasm swpc download`.
+swpc = [
+    "pypdfium2>=4.30",
+]
+# Pulling the dataset and models from Hugging Face: `chasm hf download`, `--model user/repo`.
+hf = [
+    "huggingface-hub>=1.0",
+    "safetensors>=0.5",
+]
+# Building the Hugging Face release (maintainers only; see docs/publishing-hf.md and tools/hf/).
+hf-publish = [
+    "astropy>=7.0",
+    "datasets>=4.0",
+    "huggingface-hub>=1.0",
+    "pyarrow>=20",
+    "safetensors>=0.5",
+]
+gui = [
+    "fastapi>=0.115",
+    "opencv-python-headless>=5.1.0.95",
+    "pydantic>=2.14.4",
+    "starlette>=1.10.0",
+    "uvicorn[standard]>=0.34",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/chasm"]
+# The prebuilt web app (`npm run build` in web/) is written here and ships in the wheel even
+# though it is git-ignored; the paths are listed so hatchling includes them.
+artifacts = ["src/chasm/gui/static/**"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "tools/hf"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "N", "PTH"]
+
+[tool.ruff.lint.per-file-ignores]
+"tools/hf/cards.py" = ["E501"]  # card templates: Markdown tables and BibTeX
+
+[tool.mypy]
+strict = true
+files = ["src", "tests", "tools"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.6",
+]
+
+[[tool.mypy.overrides]]
+module = [
+    "segment_anything",
+    "segment_anything.*",
+    "torchvision.*",
+    "boto3",
+    "boto3.*",
+    "botocore",
+    "botocore.*",
+    "astropy",
+    "astropy.*",
+    "sunpy",
+    "sunpy.*",
+    "aiapy",
+    "aiapy.*",
+    "drms",
+    "drms.*",
+    "pypdfium2",
+    "pypdfium2.*",
+    "datasets",
+    "datasets.*",
+]
+ignore_missing_imports = true
